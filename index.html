@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bavuudorj Khatanbaatar 78853</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(120deg, #f8c9a3 0%, #a8e6cf 40%, #d1d1ff 70%, #9090ff 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #000;
+            font-weight: 800; 
+        }
+
+        #value {
+            font-size: 120px;
+            display: block;
+            margin: 20px 0;
+            font-weight: 600;
+            color: #000;
+        }
+
+        
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        button {
+            background-color: white;
+            border: 1.5px solid #333;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #decrease i { color: #e74c3c; } 
+        #reset i { color: #333; }  
+        #increase i { color: #2ecc71; }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Counter</h1>
+    <span id="value">0</span>
+
+    <div class="button-container">
+        <button class="btn" id="decrease">
+            <i class="fa-solid fa-circle-minus"></i> DECREASE
+        </button>
+
+        <button class="btn" id="reset">
+            <i class="fa-solid fa-rotate-left"></i> RESET
+        </button>
+
+        <button class="btn" id="increase">
+            <i class="fa-solid fa-circle-plus"></i> INCREASE
+        </button>
+    </div>
+</div>
+
+<script>
+    let count = 0;
+    const value = document.getElementById("value");
+    const btns = document.querySelectorAll(".btn");
+
+    btns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            const id = e.currentTarget.id;
+
+            if (id === "decrease") {
+                count--;
+            } else if (id === "increase") {
+                count++;
+            } else {
+                count = 0;
+            }
+
+            //Update text
+            value.textContent = count;
+        });
+    });
+</script>
+
+</body>
+</html>
